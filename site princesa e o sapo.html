@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Princesa e o Sapo — Site Informativo + Jogo</title>
+  <style>
+    :root{--bg:#0b1a1a;--card:#071718;--accent:#ffd166;--muted:#9fb3b3;--glass:rgba(255,255,255,0.04)}
+    body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background: linear-gradient(180deg,#08110f 0%, #052728 100%); color:#e6f6f5}
+    header{padding:28px 20px; text-align:center}
+    h1{margin:0;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing: -0.02em}
+    .container{max-width:1100px;margin:24px auto;padding:18px}
+    .grid{display:grid; gap:18px; grid-template-columns: 1fr 380px}
+    .card{background:var(--card); padding:18px; border-radius:12px; box-shadow: 0 6px 18px rgba(2,8,8,0.6)}
+    .small{font-size:0.95rem;color:var(--muted)}
+    nav a{color:var(--accent); text-decoration:none; margin:0 8px}
+    .character{display:flex; gap:12px; align-items:flex-start}
+    .avatar{width:80px;height:80px;border-radius:8px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    ul{padding-left:1.1rem}
+    footer{padding:18px;text-align:center;color:var(--muted)}
+    /* Game area */
+    #gameWrap{display:flex;flex-direction:column;align-items:center}
+    canvas{background:linear-gradient(180deg,#163a2f,#032b22); border-radius:12px; box-shadow: inset 0 -30px 60px rgba(0,0,0,0.45);}
+    .controls{display:flex;gap:8px;margin-top:10px}
+    button{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+    .muted{color:var(--muted)}
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}.avatar{width:64px;height:64px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Princesa e o Sapo — tudo sobre o filme (e um jogo inspirado)</h1>
+    <p class="small">Um site didático com sinopse, personagens, curiosidades e um mini-jogo inspirado na história — feito em HTML/CSS/JS.</p>
+  </header>
+
+  <main class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="small">Conteúdo criado para fins educativos e de entretenimento.</div>
+      <nav class="small">
+        <a href="#sobre">Sobre</a>
+        <a href="#personagens">Personagens</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#jogo">Jogo</a>
+      </nav>
+    </div>
+
+    <div class="grid">
+      <!-- Left column: content -->
+      <div>
+        <section id="sobre" class="card">
+          <h2>Sinopse</h2>
+          <p class="small">"A Princesa e o Sapo" (2009) é um filme de animação da Disney que reimagina o conto clássico em um cenário de Nova Orleans na década de 1920. A história acompanha Tiana, uma jovem trabalhadora sonhando em abrir seu próprio restaurante. Quando ela encontra o príncipe Naveen, que foi transformado em sapo por um feiticeiro, um beijo desencadeia uma série de eventos que transforma Tiana em sapo também. Juntos, eles embarcam numa aventura pelo pântano, aprendendo sobre responsabilidade, amor e identidade.</p>
+
+          <h3>Temas principais</h3>
+          <ul>
+            <li>Trabalho duro e ambição — Tiana representa dedicação e empreendedorismo.</li>
+            <li>Identidade e transformação — aparência vs essência.</li>
+            <li>Cultura e música de Nova Orleans — jazz, culinária e atmosfera sulista.</li>
+            <li>Magia e folclore — elementos místicos aliados a personagens carismáticos.</li>
+          </ul>
+        </section>
+
+        <section id="personagens" class="card" style="margin-top:14px">
+          <h2>Personagens e características</h2>
+
+          <div style="margin-top:10px">
+            <div class="character">
+              <div class="avatar">T</div>
+              <div>
+                <h4>Tiana</h4>
+                <p class="small">Protagonista — trabalhadora, determinada, sonhadora e prática. Tiana valoriza esforço, é apaixonada por culinária e tem como objetivo abrir seu próprio restaurante. Sua evolução mostra a importância do equilíbrio entre ambição e vida pessoal.</p>
+              </div>
+            </div>
+
+            <div class="character" style="margin-top:12px">
+              <div class="avatar">N</div>
+              <div>
+                <h4>Príncipe Naveen</h4>
+                <p class="small">Charmoso, despreocupado e inicialmente imaturo. Aprende responsabilidade e amor próprio ao longo da jornada. Sua relação com Tiana o ajuda a crescer.</p>
+              </div>
+            </div>
+
+            <div class="character" style="margin-top:12px">
+              <div class="avatar">D</div>
+              <div>
+                <h4>Dr. Facilier (o Homem das Sombras)</h4>
+                <p class="small">Vilão — um feiticeiro que usa magia voodoo para manipular e obter poder. Elegante, manipulador e perigoso, representa o perigo da ambição sem limites.</p>
+              </div>
+            </div>
+
+            <div class="character" style="margin-top:12px">
+              <div class="avatar">L</div>
+              <div>
+                <h4>Louis</h4>
+                <p class="small">Um crocodilo que ama jazz e sonha em tocar com uma banda — gentil, divertido e leal. Oferece leveza cômica e afeto à história.</p>
+              </div>
+            </div>
+
+            <div class="character" style="margin-top:12px">
+              <div class="avatar">R</div>
+              <div>
+                <h4>Raimundo (Ray)</h4>
+                <p class="small">Sapo-lampião caricatural — apaixonado por sua amada Evangeline (uma estrela). É romântico, sonhador e tem papel de guia emocional para Tiana e Naveen.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="curiosidades" class="card" style="margin-top:14px">
+          <h2>Curiosidades</h2>
+          <ul>
+            <li>Ambientado em Nova Orleans, o filme celebra a música (principalmente jazz), a culinária cajun e a cultura sulista.</li>
+            <li>É um dos passos da Disney em direção a protagonistas mais diversas e complexas.</li>
+            <li>A animação combina estilo clássico da Disney com influências modernas na narrativa e trilha sonora.</li>
+            <li>Personagens como Louis (o crocodilo) fornecem conexão com o universo musical do filme.</li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- Right column: sidebar + game -->
+      <aside>
+        <div class="card">
+          <h3>Ficha técnica (resumida)</h3>
+          <p class="small"><strong>Lançamento:</strong> 2009 (Disney).<br>
+          <strong>Direção:</strong> Ron Clements e John Musker.<br>
+          <strong>Gênero:</strong> Animação, Musical, Fantasia.<br>
+          <strong>Local:</strong> Nova Orleans, década de 1920.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Por que assistir?</h3>
+          <p class="small">Se você gosta de histórias com música contagiante, personagens bem construídos, temas sobre trabalho e amor e uma ambientação rica (com culinária e jazz), este filme é uma ótima escolha.</p>
+        </div>
+
+        <div id="jogo" class="card" style="margin-top:12px">
+          <h3>Mini-jogo: Caça aos vaga-lumes</h3>
+          <p class="small">Um jogo simples inspirado no clima do filme: você controla um sapo (representando Tiana transformada) e precisa coletar vaga-lumes para ganhar pontos. Cuidado com as sombras (representando armadilhas).</p>
+
+          <div id="gameWrap">
+            <canvas id="game" width="360" height="360"></canvas>
+            <div class="controls">
+              <button id="startBtn">Iniciar</button>
+              <button id="pauseBtn">Pausar</button>
+              <button id="resetBtn">Reiniciar</button>
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;width:100%">
+              <div class="small">Score: <span id="score">0</span></div>
+              <div class="small muted">Use ← → ou toques na tela</div>
+            </div>
+          </div>
+
+        </div>
+
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+      <h2>Como usar / ideias de expansão para o jogo</h2>
+      <ul class="small">
+        <li>Controles: setas do teclado (esquerda/direita) ou toque no lado esquerdo/direito da tela.</li>
+        <li>Expansões possíveis: adicionar fases, chefes como o Dr. Facilier, trilha sonora, sprites, níveis de culinária para desbloquear receitas de Tiana.</li>
+        <li>Objetivo educativo: incorporar receitas, dicas de empreendedorismo (mini-missões) e aprendizado sobre Nova Orleans.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="small">Feito com ❤️ — código aberto, modifique como quiser.</div>
+  </footer>
+
+  <script>
+    // ====== Jogo: Caça aos vaga-lumes ======
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const scoreEl = document.getElementById('score');
+
+    const W = canvas.width; const H = canvas.height;
+    let running = false;
+    let score = 0;
+
+    // Player (frog) 
+    const player = {x: W/2, y: H - 36, w:40, h:18, speed:4, vx:0};
+
+    // Entities
+    let fireflies = [];
+    let shadows = [];
+    let frame = 0;
+
+    function spawnFirefly(){
+      const x = Math.random() * (W-16) + 8;
+      fireflies.push({x, y: -6, r:6, vy: 1.3 + Math.random()*1.2});
+    }
+    function spawnShadow(){
+      const x = Math.random() * (W-28) + 14;
+      shadows.push({x, y: -10, r:12, vy: 1.6+Math.random()*1.4});
+    }
+
+    function reset(){
+      score = 0; frame = 0; fireflies = []; shadows = []; player.x = W/2; updateScore(); draw();
+    }
+
+    function updateScore(){ scoreEl.textContent = score; }
+
+    function update(){
+      if(!running) return;
+      frame++;
+      // spawn logic
+      if(frame % 60 === 0) spawnFirefly();
+      if(frame % 160 === 0) spawnShadow();
+      if(frame % 220 === 0 && Math.random()<0.6) spawnFirefly();
+
+      // move player
+      player.x += player.vx;
+      if(player.x < 0) player.x = 0;
+      if(player.x > W - player.w) player.x = W - player.w;
+
+      // update entities
+      for(let i = fireflies.length-1; i>=0; i--){
+        const f = fireflies[i]; f.y += f.vy;
+        // collision with player
+        if(hitCircleRect(f.x,f.y,f.r, player.x, player.y, player.w, player.h)){
+          score += 10; updateScore(); fireflies.splice(i,1);
+          // small points bonus for combos
+        } else if(f.y > H+20) fireflies.splice(i,1);
+      }
+
+      for(let i = shadows.length-1; i>=0; i--){
+        const s = shadows[i]; s.y += s.vy;
+        if(hitCircleRect(s.x,s.y,s.r, player.x, player.y, player.w, player.h)){
+          score = Math.max(0, score - 20); updateScore(); shadows.splice(i,1);
+        } else if(s.y > H+30) shadows.splice(i,1);
+      }
+
+      // gentle difficulty increase
+      if(frame % 600 === 0){
+        player.speed += 0.4; // slightly faster
+      }
+
+      draw();
+      requestAnimationFrame(update);
+    }
+
+    function draw(){
+      // background
+      ctx.clearRect(0,0,W,H);
+      // moon
+      ctx.fillStyle = 'rgba(255,230,170,0.12)';
+      ctx.beginPath(); ctx.arc(W-60,60,38,0,Math.PI*2); ctx.fill();
+
+      // swamp grass foreground
+      ctx.fillStyle = '#022018'; ctx.fillRect(0,H-44,W,44);
+      // draw player (simple frog)
+      drawFrog(player.x + player.w/2, player.y + player.h/2);
+
+      // fireflies
+      for(const f of fireflies){
+        // glow
+        const g = ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*3);
+        g.addColorStop(0,'rgba(255,238,120,0.95)');
+        g.addColorStop(0.5,'rgba(255,238,120,0.45)');
+        g.addColorStop(1,'rgba(255,238,120,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(f.x,f.y,f.r*2.2,0,Math.PI*2); ctx.fill();
+        // core
+        ctx.fillStyle = '#fff4b3'; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+      }
+
+      // shadows (bad)
+      for(const s of shadows){
+        ctx.fillStyle = 'rgba(80,20,80,0.85)';
+        ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+        // little eyes
+        ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(s.x-6, s.y-3,3,3); ctx.fillRect(s.x+3, s.y-3,3,3);
+      }
+
+      // UI overlay
+      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(8,8,120,32);
+      ctx.fillStyle = '#fff'; ctx.font = '14px Inter, Arial'; ctx.fillText('Pontos: ' + score, 14, 30);
+    }
+
+    function drawFrog(cx,cy){
+      // body
+      ctx.fillStyle = '#7cc576'; ctx.beginPath(); ctx.ellipse(cx,cy,20,12,0,0,Math.PI*2); ctx.fill();
+      // eyes
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(cx-8,cy-10,6,7,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx+8,cy-10,6,7,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#17320f'; ctx.beginPath(); ctx.arc(cx-8,cy-10,3,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx+8,cy-10,3,0,Math.PI*2); ctx.fill();
+      // mouth
+      ctx.strokeStyle = '#15401d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx-8,cy+2); ctx.quadraticCurveTo(cx,cy+8,cx+8,cy+2); ctx.stroke();
+    }
+
+    function hitCircleRect(cx,cy,cr, rx,ry,rw,rh){
+      // nearest point
+      const nx = Math.max(rx, Math.min(cx, rx+rw));
+      const ny = Math.max(ry, Math.min(cy, ry+rh));
+      const dx = cx - nx; const dy = cy - ny;
+      return (dx*dx + dy*dy) <= cr*cr;
+    }
+
+    // controls
+    document.addEventListener('keydown',(e)=>{
+      if(e.key === 'ArrowLeft'){ player.vx = -player.speed; }
+      if(e.key === 'ArrowRight'){ player.vx = player.speed; }
+      if(e.key === ' '){ running = !running; if(running) update(); }
+    });
+    document.addEventListener('keyup',(e)=>{ if(e.key==='ArrowLeft' || e.key==='ArrowRight'){ player.vx = 0; }});
+
+    // touch controls: touch left/right side
+    canvas.addEventListener('touchstart',(ev)=>{
+      ev.preventDefault(); const t = ev.touches[0]; const rect = canvas.getBoundingClientRect(); const x = t.clientX - rect.left;
+      if(x < W/2) player.vx = -player.speed; else player.vx = player.speed; 
+    }, {passive:false});
+    canvas.addEventListener('touchend',(ev)=>{ player.vx = 0; });
+
+    startBtn.addEventListener('click',()=>{ if(!running){ running = true; update(); }});
+    pauseBtn.addEventListener('click',()=>{ running = false; });
+    resetBtn.addEventListener('click',()=>{ running=false; reset(); });
+
+    // start with a draw
+    reset();
+
+  </script>
+</body>
+</html>
